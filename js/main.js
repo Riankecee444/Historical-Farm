@@ -101,13 +101,61 @@
       footerIg.textContent = `Instagram: ${FARM_CONFIG.instagramHandle}`;
     }
 
-    // All direct WhatsApp buttons/links
-    const greetUrl = buildWaUrl(
-      `Halo *${FARM_CONFIG.brandName}*, saya mau tanya stok & harga telur ayam segar hari ini. Terima kasih!`
-    );
+    // Update dynamic WhatsApp links based on cart + form inputs
+    syncDirectWaLinks();
+  }
+
+  function buildOrderMessage() {
+    const { totalItems, totalPrice, lines } = getCartSummary();
+    if (totalItems === 0) {
+      return `Halo *${FARM_CONFIG.brandName}*, saya mau tanya stok & harga telur ayam segar hari ini. Terima kasih!`;
+    }
+
+    const name = document.getElementById("buyerName")?.value.trim() || "";
+    const delivery = document.getElementById("deliveryType")?.value || "Antar ke Alamat";
+    const payment = document.getElementById("paymentMethod")?.value || "COD / Bayar di Tempat";
+    const address = document.getElementById("buyerAddress")?.value.trim() || "";
+    const note = document.getElementById("buyerNote")?.value.trim() || "";
+
+    const itemLines = lines
+      .map(
+        (l) => `• ${l.product.name} (${l.qty} ${l.product.unit}) — ${formatRupiah(l.subtotal)}`
+      )
+      .join("\n");
+
+    return [
+      `Halo *${FARM_CONFIG.brandName}*, saya mau pesan telur ayam segar:`,
+      ``,
+      `*RINCIAN PESANAN*`,
+      itemLines,
+      `--------------------------------`,
+      `*Estimasi Total:* ${formatRupiah(totalPrice)}`,
+      ``,
+      `*DATA PEMESAN*`,
+      `Nama: ${name || "-"}`,
+      `Pengambilan: ${delivery}`,
+      delivery !== "Ambil di Kandang" ? `Alamat: ${address || "-"}` : null,
+      `Pembayaran: ${payment}`,
+      note ? `Catatan: ${note}` : null,
+      ``,
+      `Mohon konfirmasi ketersediaan stok & total akhir${delivery !== "Ambil di Kandang" ? " (termasuk ongkir jika ada)" : ""}. Terima kasih!`,
+    ]
+      .filter((line) => line !== null)
+      .join("\n");
+  }
+
+  function syncDirectWaLinks() {
+    const { totalItems } = getCartSummary();
+    const url = buildWaUrl(buildOrderMessage());
+
     document.querySelectorAll(".js-direct-wa").forEach((el) => {
-      el.href = greetUrl;
+      el.href = url;
     });
+
+    const mobileBtn = document.getElementById("mobileOrderBtn");
+    if (mobileBtn) {
+      mobileBtn.textContent = totalItems > 0 ? `Pesan WA (${totalItems})` : "Chat WA";
+    }
   }
 
   /* -----------------------------------------------------------
@@ -209,6 +257,7 @@
     setText("orderTotalPrice", formatRupiah(totalPrice));
     setText("mobileCartCount", String(totalItems));
     setText("mobileCartTotal", formatRupiah(totalPrice));
+    syncDirectWaLinks();
   }
 
   /* -----------------------------------------------------------
@@ -337,12 +386,19 @@
       if (addressField) {
         addressField.style.display = deliverySelect.value === "Ambil di Kandang" ? "none" : "flex";
       }
+      syncDirectWaLinks();
+    });
+
+    // Keep all WA links synced as user types buyer details
+    ["buyerName", "paymentMethod", "buyerAddress", "buyerNote"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", syncDirectWaLinks);
+      document.getElementById(id)?.addEventListener("change", syncDirectWaLinks);
     });
 
     // Form Submit -> Open WhatsApp with Formatted Order Message
     document.getElementById("orderForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const { totalItems, totalPrice, lines } = getCartSummary();
+      const { totalItems } = getCartSummary();
 
       if (totalItems === 0) {
         showToast("Pilih minimal 1 jenis telur dulu ya!");
@@ -357,38 +413,7 @@
         return;
       }
 
-      const delivery = document.getElementById("deliveryType").value;
-      const payment = document.getElementById("paymentMethod").value;
-      const address = document.getElementById("buyerAddress").value.trim();
-      const note = document.getElementById("buyerNote").value.trim();
-
-      const itemLines = lines
-        .map(
-          (l) => `• ${l.product.name} (${l.qty} ${l.product.unit}) — ${formatRupiah(l.subtotal)}`
-        )
-        .join("\n");
-
-      const message = [
-        `Halo *${FARM_CONFIG.brandName}*, saya mau pesan telur ayam segar:`,
-        ``,
-        `*RINCIAN PESANAN*`,
-        itemLines,
-        `--------------------------------`,
-        `*Estimasi Total:* ${formatRupiah(totalPrice)}`,
-        ``,
-        `*DATA PEMESAN*`,
-        `Nama: ${name}`,
-        `Pengambilan: ${delivery}`,
-        delivery !== "Ambil di Kandang" ? `Alamat: ${address || "-"}` : null,
-        `Pembayaran: ${payment}`,
-        note ? `Catatan: ${note}` : null,
-        ``,
-        `Mohon konfirmasi ketersediaan stok & total akhir${delivery !== "Ambil di Kandang" ? " (termasuk ongkir jika ada)" : ""}. Terima kasih!`,
-      ]
-        .filter((line) => line !== null)
-        .join("\n");
-
-      const url = buildWaUrl(message);
+      const url = buildWaUrl(buildOrderMessage());
       const win = window.open(url, "_blank", "noopener,noreferrer");
       if (!win || win.closed || typeof win.closed === "undefined") {
         window.location.href = url;
