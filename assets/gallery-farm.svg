@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#223f2f"/>
+      <stop offset="52%" stop-color="#456b4e"/>
+      <stop offset="100%" stop-color="#dfb03a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g4)"/>
+  <!-- Sunrise behind clean farm barn -->
+  <circle cx="300" cy="260" r="145" fill="#fde68a" opacity="0.28"/>
+  <circle cx="300" cy="260" r="88" fill="#fef3c7" opacity="0.4"/>
+  <!-- Hills -->
+  <path d="M0 390 Q180 320 350 370 T600 350 L600 600 L0 600 Z" fill="#1b3426"/>
+  <!-- Barn -->
+  <path d="M160 340 L300 225 L440 340 L440 470 L160 470 Z" fill="#102017" stroke="#dfb03a" stroke-width="4"/>
+  <rect x="242" y="360" width="116" height="110" fill="#1c3627" stroke="#dfb03a" stroke-width="3"/>
+  <line x1="242" y1="360" x2="358" y2="470" stroke="#dfb03a" stroke-width="3"/>
+  <line x1="358" y1="360" x2="242" y2="470" stroke="#dfb03a" stroke-width="3"/>
+  <!-- Stylized golden rooster icon on gable -->
+  <circle cx="300" cy="296" r="24" fill="#dfb03a"/>
+  <path d="M292 302 C292 288 308 286 310 302 Z" fill="#102017"/>
+  <!-- Foreground path -->
+  <path d="M0 470 L600 470 L600 600 L0 600 Z" fill="#0e1c14"/>
+</svg>

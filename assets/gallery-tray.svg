@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ecd8"/>
+      <stop offset="100%" stop-color="#c9b491"/>
+    </linearGradient>
+    <radialGradient id="eg" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f6cea1"/>
+      <stop offset="52%" stop-color="#c67b42"/>
+      <stop offset="100%" stop-color="#70391a"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g2)"/>
+  <!-- Neat grid of tray eggs -->
+  <rect x="65" y="75" width="470" height="450" rx="34" fill="#9c805c" opacity="0.35"/>
+  <rect x="85" y="95" width="430" height="410" rx="28" fill="#cbb290"/>
+  <g>
+    <circle cx="170" cy="180" r="56" fill="url(#eg)"/>
+    <circle cx="300" cy="180" r="56" fill="url(#eg)"/>
+    <circle cx="430" cy="180" r="56" fill="url(#eg)"/>
+    <circle cx="170" cy="305" r="56" fill="url(#eg)"/>
+    <circle cx="300" cy="305" r="56" fill="url(#eg)"/>
+    <circle cx="430" cy="305" r="56" fill="url(#eg)"/>
+    <circle cx="170" cy="430" r="56" fill="url(#eg)"/>
+    <circle cx="300" cy="430" r="56" fill="url(#eg)"/>
+    <circle cx="430" cy="430" r="56" fill="url(#eg)"/>
+  </g>
+  <g fill="#fff" opacity="0.28">
+    <ellipse cx="152" cy="160" rx="11" ry="15"/>
+    <ellipse cx="282" cy="160" rx="11" ry="15"/>
+    <ellipse cx="412" cy="160" rx="11" ry="15"/>
+    <ellipse cx="152" cy="285" rx="11" ry="15"/>
+    <ellipse cx="282" cy="285" rx="11" ry="15"/>
+    <ellipse cx="412" cy="285" rx="11" ry="15"/>
+    <ellipse cx="152" cy="410" rx="11" ry="15"/>
+    <ellipse cx="282" cy="410" rx="11" ry="15"/>
+    <ellipse cx="412" cy="410" rx="11" ry="15"/>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8efe9"/>
+      <stop offset="55%" stop-color="#cddacb"/>
+      <stop offset="100%" stop-color="#284735"/>
+    </linearGradient>
+    <radialGradient id="eggA" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#f5cba0"/>
+      <stop offset="48%" stop-color="#c97e44"/>
+      <stop offset="92%" stop-color="#7c421e"/>
+    </radialGradient>
+    <radialGradient id="eggB" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#fff8eb"/>
+      <stop offset="52%" stop-color="#ebd0a7"/>
+      <stop offset="92%" stop-color="#b48352"/>
+    </radialGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#112419" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="800" height="560" fill="url(#bg)"/>
+  <!-- Soft sunbeam -->
+  <polygon points="480,0 800,0 660,560 220,560" fill="#fef3c7" opacity="0.22"/>
+  <!-- Rustic wooden board -->
+  <rect x="60" y="370" width="680" height="190" rx="18" fill="#5c3d22"/>
+  <rect x="60" y="370" width="680" height="22" rx="8" fill="#7c5431"/>
+  <line x1="60" y1="440" x2="740" y2="440" stroke="#3f2815" stroke-width="3" opacity="0.45"/>
+  <line x1="60" y1="500" x2="740" y2="500" stroke="#3f2815" stroke-width="3" opacity="0.4"/>
+  <!-- Leaves framing top left -->
+  <g fill="#1f3b2c" opacity="0.28">
+    <path d="M-20 40 Q120 10 190 120 Q80 150 -20 40 Z"/>
+    <path d="M40 -10 Q180 40 160 170 Q60 120 40 -10 Z"/>
+  </g>
+  <!-- Kraft egg tray -->
+  <g transform="translate(150, 210)" filter="url(#sh)">
+    <path d="M20 160 L480 160 L510 235 L-10 235 Z" fill="#b99c77"/>
+    <path d="M-10 235 L510 235 L500 265 L0 265 Z" fill="#8f724e"/>
+    <!-- 4 Eggs in tray -->
+    <ellipse cx="95" cy="118" rx="54" ry="70" transform="rotate(-10 95 118)" fill="url(#eggA)"/>
+    <ellipse cx="195" cy="108" rx="56" ry="74" transform="rotate(6 195 108)" fill="url(#eggB)"/>
+    <ellipse cx="305" cy="112" rx="56" ry="74" transform="rotate(-4 305 112)" fill="url(#eggA)"/>
+    <ellipse cx="405" cy="122" rx="54" ry="70" transform="rotate(12 405 122)" fill="url(#eggA)"/>
+    <!-- Front lip molding -->
+    <path d="M35 162 Q95 198 145 162 Q195 198 250 162 Q305 198 355 162 Q405 198 465 162 L485 218 L15 218 Z" fill="#c9ae89"/>
+    <!-- Golden yolk accent egg cut in front -->
+    <ellipse cx="255" cy="215" rx="68" ry="26" fill="#000" opacity="0.18"/>
+  </g>
+  <!-- Subtle highlights on eggs -->
+  <ellipse cx="228" cy="300" rx="10" ry="20" transform="rotate(-14 228 300)" fill="#fff" opacity="0.34"/>
+  <ellipse cx="438" cy="296" rx="10" ry="20" transform="rotate(-6 438 296)" fill="#fff" opacity="0.3"/>
+  <ellipse cx="538" cy="304" rx="10" ry="18" transform="rotate(6 538 304)" fill="#fff" opacity="0.28"/>
+  <!-- Fresh golden wheat stalks -->
+  <g stroke="#dfb03a" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <path d="M670 390 Q660 220 715 110"/>
+    <path d="M700 390 Q705 245 755 140"/>
+  </g>
+  <g fill="#dfb03a">
+    <ellipse cx="695" cy="165" rx="7" ry="14" transform="rotate(-25 695 165)"/>
+    <ellipse cx="712" cy="138" rx="6" ry="13" transform="rotate(-15 712 138)"/>
+    <ellipse cx="732" cy="195" rx="7" ry="14" transform="rotate(20 732 195)"/>
+    <ellipse cx="745" cy="168" rx="6" ry="13" transform="rotate(25 745 168)"/>
+  </g>
+</svg>

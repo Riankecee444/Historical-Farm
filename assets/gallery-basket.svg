@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d3d2b"/>
+      <stop offset="100%" stop-color="#3c6244"/>
+    </linearGradient>
+    <radialGradient id="e1" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#f7cfa4"/>
+      <stop offset="50%" stop-color="#c97e46"/>
+      <stop offset="100%" stop-color="#6e3818"/>
+    </radialGradient>
+    <radialGradient id="e2" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff8ec"/>
+      <stop offset="52%" stop-color="#e8cca2"/>
+      <stop offset="100%" stop-color="#9e7144"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g1)"/>
+  <circle cx="300" cy="280" r="210" fill="#dfb03a" opacity="0.16"/>
+  <!-- Overhead woven basket -->
+  <circle cx="300" cy="300" r="196" fill="#704926" stroke="#b9864d" stroke-width="18"/>
+  <circle cx="300" cy="300" r="168" fill="#3b2613"/>
+  <!-- Cluster of top-down eggs -->
+  <ellipse cx="220" cy="235" rx="58" ry="70" transform="rotate(-28 220 235)" fill="url(#e1)"/>
+  <ellipse cx="345" cy="220" rx="58" ry="72" transform="rotate(16 345 220)" fill="url(#e2)"/>
+  <ellipse cx="400" cy="325" rx="58" ry="70" transform="rotate(64 400 325)" fill="url(#e1)"/>
+  <ellipse cx="290" cy="385" rx="60" ry="72" transform="rotate(-12 290 385)" fill="url(#e1)"/>
+  <ellipse cx="205" cy="335" rx="56" ry="68" transform="rotate(28 205 335)" fill="url(#e2)"/>
+  <ellipse cx="305" cy="295" rx="62" ry="76" transform="rotate(4 305 295)" fill="url(#e1)"/>
+  <ellipse cx="286" cy="260" rx="12" ry="20" fill="#fff" opacity="0.32"/>
+</svg>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f3b2c" />
+  <meta name="description" content="Historical Farm — Penyedia telur ayam segar berkualitas. Pesan mudah online langsung terhubung ke WhatsApp." />
+  <title>Historical Farm — Telur Ayam Segar & Pemesanan WhatsApp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =====================================================
+       NAVBAR (Deep Forest Green + Logo Ayam + Gold CTA)
+  ====================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#beranda" class="brand" aria-label="Historical Farm Home">
+        <img
+          src="assets/logo-historical-farm.png?v=2"
+          alt="Logo Historical Farm"
+          class="brand__logo"
+        />
+        <span class="brand__text">Historical <span>Farm</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu Utama">
+        <a href="#produk" class="nav-links__item">PRODUK</a>
+        <a href="#tentang" class="nav-links__item">TENTANG</a>
+        <a href="#galeri" class="nav-links__item">GALERI</a>
+        <a href="#pesan" class="nav-links__item">PEMESANAN</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="btn btn--gold btn--sm navbar__cta js-direct-wa" target="_blank" rel="noopener noreferrer">
+          PESAN WA
+        </a>
+        <button
+          type="button"
+          class="hamburger"
+          id="menuToggle"
+          aria-label="Buka Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#produk" class="mobile-menu__link">PRODUK</a>
+      <a href="#tentang" class="mobile-menu__link">TENTANG KAMI</a>
+      <a href="#galeri" class="mobile-menu__link">GALERI</a>
+      <a href="#pesan" class="mobile-menu__link">FORM PEMESANAN</a>
+      <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="btn btn--gold mobile-menu__wa js-direct-wa" target="_blank" rel="noopener noreferrer">
+        CHAT WHATSAPP
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         HERO SECTION (Full-bleed visual + Featured Card)
+    ====================================================== -->
+    <section id="beranda" class="hero">
+      <img
+        id="heroBgImg"
+        src="assets/hero-farm.svg"
+        alt="Telur segar Historical Farm"
+        class="hero__bg"
+      />
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__text reveal" data-reveal="up">
+          <p class="hero__eyebrow" id="heroTagline">SEGAR · ALAMI · LANGSUNG DARI KANDANG</p>
+          <h1 class="hero__title">
+            Telur ayam segar<br />
+            pilihan keluarga
+          </h1>
+          <p class="hero__sub">
+            Dipanen setiap pagi dari kandang Historical Farm. Bisa pesan eceran maupun partai besar — tinggal klik, langsung terhubung ke WhatsApp.
+          </p>
+
+          <div class="hero__buttons">
+            <a href="#pesan" class="btn btn--gold">PESAN SEKARANG</a>
+            <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="btn btn--outline-light js-direct-wa" target="_blank" rel="noopener noreferrer">
+              CHAT WHATSAPP
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom-left vertical scroll cue like reference -->
+        <a href="#produk" class="hero__scroll-line" aria-label="Scroll ke produk"></a>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRODUK & PAKET (4-Column White Cards on Contour Pattern)
+    ====================================================== -->
+    <section id="produk" class="section section--topo">
+      <div class="container">
+        <div class="section-head section-head--split reveal" data-reveal="up">
+          <div>
+            <p class="eyebrow">PILIHAN TERBAIK</p>
+            <h2 class="section-title">Produk Kami</h2>
+          </div>
+          <p class="section-head__desc">
+            Semua telur disortir bersih setiap hari sebelum sampai ke tangan pelanggan. Klik <strong>+ Tambah</strong> untuk masuk keranjang, atau langsung pesan lewat WhatsApp.
+          </p>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="section-cta reveal" data-reveal="up">
+          <a href="#pesan" class="btn btn--outline-dark">LANJUT KE PEMESANAN</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         TENTANG KAMI (Split Text + Rounded Farm Visual)
+    ====================================================== -->
+    <section id="tentang" class="section section--about">
+      <div class="container about-grid">
+        <div class="about-grid__text reveal" data-reveal="right">
+          <p class="eyebrow">TENTANG KAMI</p>
+          <h2 class="section-title section-title--lg">
+            Telur segar adalah <span class="text-gold">kualitas utama.</span>
+          </h2>
+          <p class="body-copy">
+            Di <strong>Historical Farm</strong>, kami percaya kualitas makanan dimulai dari kandang yang bersih dan perawatan ayam yang baik. Setiap butir telur dipanen segar setiap hari, tanpa bahan pengawet, dan dikemas aman untuk menjaga keutuhan hingga ke dapur Anda.
+          </p>
+          <p class="body-copy">
+            Melayani pembelian eceran untuk kebutuhan rumah tangga maupun pasokan rutin untuk warung makan, toko kue, kafe, dan katering.
+          </p>
+
+          <ul class="feature-pills">
+            <li>Dipanen Setiap Pagi</li>
+            <li>Cangkang Bersih &amp; Tebal</li>
+            <li>Siap Antar / Ambil</li>
+          </ul>
+        </div>
+
+        <div class="about-grid__media reveal" data-reveal="left">
+          <div class="about-photo-card">
+            <img
+              id="aboutImg"
+              src="assets/about-eggs.svg"
+              alt="Telur ayam segar di tray"
+              class="about-photo-card__img"
+            />
+            <div class="about-badge">
+              <img src="assets/logo-historical-farm.png?v=2" alt="Logo Historical Farm" />
+              <div>
+                <strong>100% Segar</strong>
+                <span>Sortir Harian</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         STATS BANNER (Two-tone Forest Green + Gold Numbers)
+    ====================================================== -->
+    <section class="section section--stats">
+      <div class="container">
+        <div class="stats-banner reveal" data-reveal="up">
+          <div class="stats-banner__intro">
+            <span class="stats-banner__eyebrow">HASIL KANDANG</span>
+            <h2 class="stats-banner__title">Langsung dari<br />kandang ke dapur</h2>
+          </div>
+
+          <div class="stats-banner__grid" id="statsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GALERI KAMI (2×2 Collage + Right Bordered Card)
+    ====================================================== -->
+    <section id="galeri" class="section section--gallery">
+      <div class="container gallery-grid">
+        <div class="gallery-collage reveal" data-reveal="right" id="galleryGrid"></div>
+
+        <div class="gallery-card reveal" data-reveal="left">
+          <p class="eyebrow">GALERI KAMI</p>
+          <h2 class="section-title">
+            Intip kesegaran dari <span class="text-gold">kandang kami</span>
+          </h2>
+          <p class="body-copy">
+            Mulai dari proses panen pagi, penyortiran cangkang, hingga pengemasan tray yang aman siap kirim ke pelanggan di sekitar Anda.
+          </p>
+          <div class="gallery-card__actions">
+            <a
+              id="galleryIgLink"
+              href="https://www.instagram.com/historical.farm/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline-dark"
+            >
+              LIHAT @HISTORICAL.FARM
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PEMESANAN & CHECKOUT WHATSAPP (Core Feature!)
+    ====================================================== -->
+    <section id="pesan" class="section section--order">
+      <div class="container">
+        <div class="section-head reveal" data-reveal="up">
+          <p class="eyebrow">PESAN MUDAH</p>
+          <h2 class="section-title">
+            Pesan Sekarang <span class="text-gold">via WhatsApp</span>
+          </h2>
+          <p class="section-head__desc section-head__desc--center">
+            Atur jumlah telur yang diinginkan, isi data singkat di bawah, lalu klik tombol kirim — chat WhatsApp otomatis terisi rapi dengan rincian pesanan Anda.
+          </p>
+        </div>
+
+        <div class="order-card reveal" data-reveal="up">
+          <!-- Left: Keranjang / Quick Qty Selector -->
+          <div class="order-cart">
+            <div class="order-cart__head">
+              <h3>Daftar Telur</h3>
+              <button type="button" class="link-reset" id="clearCartBtn">Reset</button>
+            </div>
+
+            <div class="order-items" id="orderItemsList"></div>
+
+            <div class="order-total">
+              <div>
+                <span class="order-total__label">Estimasi Total</span>
+                <small class="order-total__count" id="orderTotalItems">0 item dipilih</small>
+              </div>
+              <strong class="order-total__price" id="orderTotalPrice">Rp 0</strong>
+            </div>
+
+            <!-- Direct WA card -->
+            <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="wa-direct-card js-direct-wa" target="_blank" rel="noopener noreferrer">
+              <span class="wa-direct-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.6-1.4 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1a14 14 0 0 1-1.6-.6 12.2 12.2 0 0 1-4.8-4.2c-.4-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.4c-.1.2-.3.3-.1.6a9.8 9.8 0 0 0 1.8 2.2 8.9 8.9 0 0 0 2.6 1.6c.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.7-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/>
+                </svg>
+              </span>
+              <div>
+                <small>Tanya stok / order cepat</small>
+                <strong id="waDisplayNumber">+62 857-1364-7849</strong>
+              </div>
+              <span class="wa-direct-card__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Right: Buyer Form -->
+          <form class="order-form" id="orderForm" novalidate>
+            <h3>Data Pemesan</h3>
+
+            <div class="field">
+              <label for="buyerName">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="buyerName" placeholder="Contoh: Budi Santoso" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="deliveryType">Pengambilan</label>
+                <select id="deliveryType">
+                  <option value="Antar ke Alamat">Antar ke Alamat</option>
+                  <option value="Ambil di Kandang">Ambil di Kandang</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="paymentMethod">Pembayaran</label>
+                <select id="paymentMethod">
+                  <option value="COD / Bayar di Tempat">COD / Bayar di Tempat</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
+                  <option value="QRIS">QRIS</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" id="addressField">
+              <label for="buyerAddress">Alamat Lengkap / Patokan</label>
+              <textarea id="buyerAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, atau share patokan..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="buyerNote">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="buyerNote" placeholder="Contoh: Pilih ukuran sedang / antar sore jam 4" />
+            </div>
+
+            <button type="submit" class="btn btn--wa btn--block">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.6-1.4 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1a14 14 0 0 1-1.6-.6 12.2 12.2 0 0 1-4.8-4.2c-.4-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.4c-.1.2-.3.3-.1.6a9.8 9.8 0 0 0 1.8 2.2 8.9 8.9 0 0 0 2.6 1.6c.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.7-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/>
+              </svg>
+              KIRIM PESANAN VIA WHATSAPP
+            </button>
+            <p class="form-hint">
+              Tidak perlu daftar akun — tombol ini langsung membuka aplikasi WhatsApp dengan rincian pesanan otomatis.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       FOOTER (Deep Forest Green)
+  ====================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#beranda" class="brand brand--footer">
+          <img
+            src="assets/logo-historical-farm.png?v=2"
+            alt="Logo Historical Farm"
+            class="brand__logo brand__logo--lg"
+          />
+          <div>
+            <span class="brand__text">Historical <span>Farm</span></span>
+            <p class="footer__tagline">Telur ayam segar langsung dari kandang.</p>
+          </div>
+        </a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Menu</h4>
+        <a href="#produk">Produk Kami</a>
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#pesan">Pemesanan</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Kontak &amp; Lokasi</h4>
+        <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="footer__wa js-direct-wa" target="_blank" rel="noopener noreferrer" id="footerWaLink">
+          WhatsApp: +62 857-1364-7849
+        </a>
+        <a id="footerIgLink" href="https://www.instagram.com/historical.farm/" target="_blank" rel="noopener noreferrer">
+          Instagram: @historical.farm
+        </a>
+        <p id="footerHours">Setiap Hari · 06.00 – 19.00 WIB</p>
+        <p id="footerAddress">Alamat Kandang / Toko</p>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="yearNow">2026</span> Historical Farm. Fresh Eggs Daily.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Desktop) -->
+  <a
+    href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar."
+    class="wa-fab js-direct-wa"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat WhatsApp Historical Farm"
+    title="Chat WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.6-1.4 1.2-1.9 1.3-.5.1-1.1.1-1.8-.1a14 14 0 0 1-1.6-.6 12.2 12.2 0 0 1-4.8-4.2c-.4-.5-1.1-1.5-1.1-2.8s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.4.4c-.1.2-.3.3-.1.6a9.8 9.8 0 0 0 1.8 2.2 8.9 8.9 0 0 0 2.6 1.6c.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.7-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/>
+    </svg>
+    <span>Chat WA</span>
+  </a>
+
+  <!-- Sticky Mobile Bottom Order Bar (HP-Friendly!) -->
+  <div class="mobile-bottom-bar" id="mobileBottomBar">
+    <a href="#pesan" class="mobile-bottom-bar__info">
+      <span class="mobile-bottom-bar__badge" id="mobileCartCount">0</span>
+      <div>
+        <small>Keranjang</small>
+        <strong id="mobileCartTotal">Rp 0</strong>
+      </div>
+    </a>
+    <a href="https://wa.me/6285713647849?text=Halo%20Historical%20Farm%2C%20saya%20mau%20pesan%20telur%20ayam%20segar." class="btn btn--wa btn--sm mobile-bottom-bar__btn js-direct-wa" id="mobileOrderBtn" target="_blank" rel="noopener noreferrer">
+      Chat WA
+    </a>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox__card">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup">✕</button>
+      <img id="lightboxImg" src="" alt="" class="lightbox__img" />
+      <div class="lightbox__body">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCaption"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=4"></script>
+  <script src="js/main.js?v=3"></script>
+</body>
+</html>
